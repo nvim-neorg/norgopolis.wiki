@@ -3,7 +3,7 @@ Norgopolis uses the following architecture:
 - a singleton server, norgopolis-server, which runs in a standalone process in the background
 - norgopolis-clients, which are lightweight clients for connecting with the server and run as part of the applicaton process which they enable access. 
 
-Server and clients communicate with each other using gRPC protocol at `localhost:62020`. 
+Server and clients communicate with each other using gRPC protocol at `localhost:62020`. Communication by default occurs as two-way streams; however either party may emulate a single-message behavior by closing its stream after a single message. This is provided for transfer of large data structures over time (such as when large amounts of tree-sitter CSTs are being consumed by a module). 
 
 ![2023_05_20_Norgpolis_Architecture-Drawing-Page-1](https://github.com/nvim-neorg/norgopolis/assets/74614227/06e34793-a583-4002-9b4d-7178b3e5f093)
 
