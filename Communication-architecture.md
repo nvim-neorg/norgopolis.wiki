@@ -37,9 +37,9 @@ Override hook should be used with care. Note also that only one function can cla
 
 ## Communication specifications
 ### gRPC protocol buffer
-The [gRPC](https://grpc.io/) protocol buffer used between clients and server and modules and server follows a similar schema and standard. In both cases, a two-way streaming connnection is exposed for use; this allows modules and clients to stream information over time, without need for caching and chunking. (This may be abstracted by the methods wrapping the connnection). Single call-and-response is modelled by closing the stream in the outgoing direction after a single message. 
+The [gRPC](https://grpc.io/)- and stdin/stdout-transported [protocol buffer](https://protobuf.dev/) used between clients and server and modules and server follows a similar schema and standard. In both cases, a two-way streaming connnection is exposed for use; this allows modules and clients to stream information over time, without need for caching and chunking. (This may be abstracted by the methods wrapping the connnection). Single call-and-response is modelled by closing the stream in the outgoing direction after a single message. 
 
-RPC protocol buffers establishing a new connection contain a set of routing information specifying 
+Protocol buffers establishing a new connection contain a set of routing information specifying 
 - what module is aimed as the recipient
 - which function of the module is to be invoked 
 - and a messagepack binary containing function data 
