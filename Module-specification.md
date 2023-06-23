@@ -1,10 +1,6 @@
 A "module" is native executable or on-the-machine interpretable code which can be invoked using the `Command::new()` function, and which has compliance with the stdin/stdout-based RPC communications to the Norgopolis-server. 
 
-Modules have a name, which is used to invoke communications with them. The module name must match the name of the executable (excluding the potential for a semantic version number at the end). The module name may be relative with just the module name, or an absolute path with file ending. If the module name is just the name of the executable, the module 
-- must be loaded already or
-- must be located in a common modules directory (or sub-directories of that directory) configured for the server. 
-
-If the file path is absolute, the server will interpret this as a command to load a module application from a custom location on the file system. 
+Modules have a name, which is used to invoke communications with them. The module name must match the name of the executable (excluding the potential for a semantic version number at the end). The module name is a relative path from the modules load directory at `~/.local/share/norgopolis/modules`. 
 
 Modules must return on startup a data structure which specifies their properties, available methods, and dependencies on other modules by name and semantic version number. Semantic version numbers  may be given as ranges. This is used by the server loader to check that all other services needed by the module are available. If the loader fails to be able to provide all requested modules, it will command the new module to exit and return a "failed dependency" error to the event that caused the load to be attempted. 
 
